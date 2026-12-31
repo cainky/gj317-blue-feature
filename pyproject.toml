@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gj317-raw-pixel-check"
+version = "0.1.0"
+description = "Raw-pixel check of three HARPS optical SETI candidates"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+dependencies = [
+    "astropy>=7",
+    "scipy>=1.17.1",
+    "uncompresspy>=0.4.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "matplotlib>=3.9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gj317_explorer"]

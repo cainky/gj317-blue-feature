@@ -1,0 +1,4 @@
+source,berv_kms,topocentric_lambda_from_4662p77_A,topocentric_lambda_from_e2ds_peak_A,reported_topocentric_lambda_A,barycentric_lambda_from_reported_topocentric_A
+Fields & Goodman Table 5,-17.533,4663.042712423863,4663.04827298925,4662.49,4662.217319900857
+ESO E2DS header,-19.6278039607114,4663.075297632925,4663.080858237169,,
+Astropy midpoint calculation,-19.62406871514357,4663.075239529823,,,

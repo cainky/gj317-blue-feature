@@ -1,0 +1,17 @@
+purpose,utc_start,eso_raw_product_id,notes
+science control; HD 106290,2018-04-10T03:47:37.538Z,HARPS.2018-04-10T03:47:37.538,Same-night bright-star mapping control; archived E2DS is in gj317_harps_2018_same_night_products.csv
+science event; GJ 317,2018-04-10T03:25:08.275Z,HARPS.2018-04-10T03:25:08.275,Raw progenitor listed in gj317_2018_archive_provenance.csv
+order definition,2018-04-09T20:55:04.557Z,HARPS.2018-04-09T20:55:04.557,TUN calibration; espdr_orderdef
+order definition,2018-04-09T20:56:06.470Z,HARPS.2018-04-09T20:56:06.470,TUN calibration; espdr_orderdef
+master flat profile,2018-04-09T13:53:52.763Z,HARPS.2018-04-09T13:53:52.763,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T13:54:49.066Z,HARPS.2018-04-09T13:54:49.066,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T13:55:45.059Z,HARPS.2018-04-09T13:55:45.059,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T13:56:41.032Z,HARPS.2018-04-09T13:56:41.032,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T13:57:37.013Z,HARPS.2018-04-09T13:57:37.013,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T20:57:11.744Z,HARPS.2018-04-09T20:57:11.744,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T20:58:07.014Z,HARPS.2018-04-09T20:58:07.014,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T20:59:03.030Z,HARPS.2018-04-09T20:59:03.030,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T20:59:59.052Z,HARPS.2018-04-09T20:59:59.052,TUN calibration; espdr_mflat
+master flat profile,2018-04-09T21:00:55.012Z,HARPS.2018-04-09T21:00:55.012,TUN calibration; espdr_mflat
+static instrument/wavelength calibration,2015 HARPS15,ESO HARPS pipeline kit 3.6.0,Public static configuration and wavelength matrices; not the historical 2018 DRS 3.8 snapshot
+detector masks,2023-11-15,ESO HARPS pipeline kit 3.6.0,Public hot/bad-pixel masks included with the 3.6.0 setup

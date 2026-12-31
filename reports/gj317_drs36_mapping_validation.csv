@@ -1,0 +1,23 @@
+comparison,metric,value,definition
+HD106290 archived E2DS row 30 vs DRS3.6 S2D row 29,correct_row,0.9840944785677963,Pearson correlation of flux divided by a 101-pixel median continuum; no dispersion shift
+HD106290 archived E2DS row 30 vs DRS3.6 S2D row 29,wrong_same_index,0.019126684929775623,Pearson correlation of flux divided by a 101-pixel median continuum; no dispersion shift
+HD106290 archived E2DS row 30 vs DRS3.6 S2D row 29,archived_order_median_ADU,228.2496109008789,Median archived extracted flux across full order
+HD106290 archived E2DS row 30 vs DRS3.6 S2D row 29,DRS36_order_median_ADU,316.3696746826172,Median current-pipeline extracted flux across full order
+HD106290 archived E2DS row 44 vs DRS3.6 S2D row 43,correct_row,0.9930599257243357,Pearson correlation of flux divided by a 101-pixel median continuum; no dispersion shift
+HD106290 archived E2DS row 44 vs DRS3.6 S2D row 43,wrong_same_index,0.030051942032841613,Pearson correlation of flux divided by a 101-pixel median continuum; no dispersion shift
+HD106290 archived E2DS row 44 vs DRS3.6 S2D row 43,archived_order_median_ADU,375.80235290527344,Median archived extracted flux across full order
+HD106290 archived E2DS row 44 vs DRS3.6 S2D row 43,DRS36_order_median_ADU,495.14288330078125,Median current-pipeline extracted flux across full order
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_old_p1287_over_sideband,4.080495017464064,Flux at detector dispersion pixel 1287 divided by median sidebands 1260:1275 and 1300:1315
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_old_max_1280_1295_over_sideband,4.080495017464064,Maximum flux over pixels 1280:1295 divided by same sideband median
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_new_p1287_over_sideband,4.485146711775689,Flux at detector dispersion pixel 1287 divided by median sidebands 1260:1275 and 1300:1315
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_new_max_1280_1295_over_sideband,4.520276571293276,Maximum flux over pixels 1280:1295 divided by same sideband median
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_lacosmic_p1287_over_sideband,4.2360223134117945,Flux at detector dispersion pixel 1287 divided by median sidebands 1260:1275 and 1300:1315
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_lacosmic_max_1280_1295_over_sideband,4.435021574579288,Maximum flux over pixels 1280:1295 divided by same sideband median
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_sky_p1287_over_sideband,4.09179922635568,Flux at detector dispersion pixel 1287 divided by median sidebands 1260:1275 and 1300:1315
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_sky_max_1280_1295_over_sideband,4.220636970570127,Maximum flux over pixels 1280:1295 divided by same sideband median
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_sky_lacosmic_p1287_over_sideband,3.8606023101286624,Flux at detector dispersion pixel 1287 divided by median sidebands 1260:1275 and 1300:1315
+"GJ 317 April 2018 order 131, corresponding E2DS row 30 / S2D row 29",event_sky_lacosmic_max_1280_1295_over_sideband,4.141517342516903,Maximum flux over pixels 1280:1295 divided by same sideband median
+"GJ 317 April 2018 local 4663-A feature, pixels 1278:1298",archive_vs_event_new_shape_correlation,0.9960713973869971,"Pearson correlation of per-order continuum-normalized flux residuals, same pixel indices"
+"GJ 317 April 2018 local 4663-A feature, pixels 1278:1298",archive_vs_event_lacosmic_shape_correlation,0.9742531043745772,"Pearson correlation of per-order continuum-normalized flux residuals, same pixel indices"
+"GJ 317 April 2018 local 4663-A feature, pixels 1278:1298",archive_vs_event_sky_shape_correlation,0.978161617417485,"Pearson correlation of per-order continuum-normalized flux residuals, same pixel indices"
+"GJ 317 April 2018 local 4663-A feature, pixels 1278:1298",archive_vs_event_sky_lacosmic_shape_correlation,0.9490522472455551,"Pearson correlation of per-order continuum-normalized flux residuals, same pixel indices"

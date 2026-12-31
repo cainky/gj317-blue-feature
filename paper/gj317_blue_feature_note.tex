@@ -1,0 +1,212 @@
+% AASTeX 7 research article.
+\documentclass[twocolumn]{aastex701}
+% classic Computer Modern fonts, as the journal's pdfLaTeX build uses, so every viewer draws them alike
+\usepackage[OT1]{fontenc}
+\usepackage{hyperref}
+
+\shorttitle{Raw CCD vetting of HARPS optical SETI candidates}
+\shortauthors{Cain}
+
+\begin{document}
+
+\title{Cosmic Rays and Calibration-lamp Bleed-through in HARPS Optical SETI Candidates: Raw CCD Vetting of GJ~317, CD-31~2415, and HIP~87607}
+\author[orcid=0009-0003-5355-7590,gname=Kyle,sname=Cain]{Kyle Cain}
+\affiliation{Independent Researcher}
+\email{22282320+cainky@users.noreply.github.com}
+
+\begin{abstract}
+A recent optical SETI survey of HARPS spectra of 2821 stars searching for laser emission lines reported nine candidates that passed its automated and visual false-positive tests, three of which were retained as final candidates: GJ~317 (4662.77~\AA), CD-31~2415 (3931.24~\AA), and HIP~87607 (4042.74~\AA). I re-examine all nine on the raw CCD images. For each I measure the fraction $C$ of the background-subtracted flux in a $5\times5$ pixel box that falls in the single brightest pixel, and compare it with the same quantity for thorium--argon (ThAr) lamp lines, which have traversed the spectrograph optics. The lamp lines have a median $C=0.08$ and 99th percentiles of 0.10 (blue CCD) and 0.09 (red CCD). The GJ~317 and CD-31~2415 candidates have $C=0.61$ and 0.63 and are cosmic-ray hits. In the GJ~317 case, optimal extraction with outlier rejection removed most of the deposited charge and left a profile slightly wider than the instrumental point spread function (PSF), which explains why it passed a line-width test. The HIP~87607 candidate is faint and resolved, but the same emission occupies the same CCD position in all eight examined exposures of unrelated stars taken with the ThAr lamp illuminating the second fiber, and in none of four taken with that fiber dark, identifying it as ThAr calibration-lamp bleed-through. None of the three final candidates is evidence of emission from its target star. I recommend that searches for unresolved laser emission lines in reduced spectra include a quantitative test on the raw CCD pixels.
+\end{abstract}
+\keywords{\uat{Search for extraterrestrial intelligence}{2127} --- \uat{High resolution spectroscopy}{2096} --- \uat{Cosmic rays}{329} --- \uat{Astronomy data analysis}{1858}}
+
+\section{Introduction} \label{sec:intro}
+The search for extraterrestrial intelligence (SETI) began with proposals to look for narrowband radio transmissions \citep{cocconi1959}. \citet{schwartz1961} soon pointed out that optical masers, now lasers, offer an alternative channel. A laser beam can be collimated far more tightly than a radio beam of similar aperture, and its light is concentrated in a very narrow band, where it can outshine the host star.
+
+Optical searches have followed two approaches. The first looks for nanosecond pulses with fast photodetectors \citep[e.g.,][]{howard2004}. The second looks for emission lines too narrow to arise naturally in high-resolution stellar spectra, which is sensitive to continuous or rapidly repeating lasers. \citet{reines2002} searched Keck/HIRES spectra of 577 nearby stars in this way. \citet{tellis2015} extended the technique to the sky regions beside target stars, and \citet{tellis2017} searched spectra of 5600 FGKM stars, finding no laser emission. These studies share a central difficulty: cosmic rays striking the CCD, instrumental light leaks, and night-sky emission all produce false positives in the form of narrow emission lines. Vetting is therefore as important as detection, a lesson also drawn in the radio domain from the signal of interest blc1 \citep{smith2021,sheikh2021}.
+
+Recently, \citet[][hereafter FG25]{fields2025} searched archival spectra from the High Accuracy Radial velocity Planet Searcher \citep[HARPS;][]{mayor2003}. Their candidates survived an automated search, the removal of airglow lines, calibration-lamp bleed-through, stellar emission lines, and cosmic rays, the last by visual inspection of the raw CCD images, and a comparison of line widths with the instrumental PSF. Their list of candidates after the line-width test contains nine emission lines. One, in HD~96673, lies close to a faint airglow line. Their last test, a search of other stars observed the same night, reports seven of the nine (their Table~6): four recur in the observatory frame, and three, in GJ~317, CD-31~2415, and HIP~87607, do not. Those three were retained as final candidates, unexplained and worthy of follow-up. FG25 did not claim a detection.
+
+Light from a distant source, whether continuous or pulsed, reaches the detector through the telescope and spectrograph optics and is therefore spread over the instrumental PSF. A cosmic ray deposits its charge directly in the silicon and is under no such constraint. The distinction is quantitative and can be tested with data that already exist, before any new telescope time is requested. In this paper I apply such a test to all nine of the FG25 candidates. Section~\ref{sec:data} describes the candidates and data, Section~\ref{sec:method} the method, and Section~\ref{sec:results} the results. I discuss their implications and limitations in Section~\ref{sec:discussion} and summarize in Section~\ref{sec:conclusions}.
+
+\section{Candidates and Data} \label{sec:data}
+HARPS is a fiber-fed, cross-dispersed echelle spectrograph on the ESO 3.6~m telescope at La Silla, with resolving power $R\approx115{,}000$ over 3780--6910~\AA\ \citep{mayor2003,esoHarpsManual}. One fiber receives the target; the second can view the sky, be left dark, or be fed by a calibration lamp so that instrumental drift can be tracked during the exposure. The echellogram is recorded on a mosaic of two CCDs, referred to here as blue and red.
+
+Table~\ref{tab:signals} lists the nine candidates. The archive reduces each exposure with the HARPS pipeline (version 3.8 for the GJ~317 event), which produces order-by-order reduced spectra and a merged one-dimensional spectrum in the barycentric frame. Figure~\ref{fig:spectra} shows the merged spectra around the nine candidates. In reduced form they look broadly alike.
+
+For each candidate I retrieved the corresponding raw CCD image from the ESO Science Archive Facility, together with a ThAr exposure from 2018 April 9, a bright star (HD~106290) observed 22 minutes after the GJ~317 event, and further science exposures used as recurrence and control samples.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.92\textwidth]{figure_spectra.pdf}
+\caption{Reduced spectra of the nine FG25 candidates, in the barycentric frame, centered on the reported wavelengths (dotted lines). Flux is in uncalibrated CCD units.\label{fig:spectra}}
+\end{figure*}
+
+\section{Method} \label{sec:method}
+\subsection{Locating a Candidate on the CCD} \label{sec:mapping}
+A wavelength in the merged spectrum is first returned to the observatory frame, $\lambda_{\rm obs}=\lambda_{\rm bary}/(1+v_{\rm B}/c)$, where $v_{\rm B}$ is the barycentric correction in the file header. The wavelength solution in the same header then gives the echelle order and the dispersion pixel $p$, counted from zero. On the raw images the dispersion direction runs along the FITS $Y$ axis (NAXIS2) and the cross-dispersion direction along $X$ (NAXIS1, which includes a 50-pixel prescan). Counting from one, $Y=4096-p$. I established this relation by cross-correlating sums of raw pixels across a spectral order with the extracted spectral orders of the GJ~317 and HD~106290 exposures; on the blue CCD the best match has the dispersion direction reversed and zero offset, and HD~106290 confirms the same relation on the red CCD. The position $X$ of each order near a given $Y$ is the one whose raw profile correlates best with the extracted spectral order of HD~106290; I require a correlation of at least 0.4. Where adjacent orders overlap, I use the one in which the emission is brightest.
+
+\subsection{Concentration Statistic} \label{sec:statistic}
+I locate the brightest pixel within two pixels along the dispersion and three across it of the predicted position, and take a $5\times5$ box centered on it. Because starlight varies strongly across an order, the background $B_j$ is estimated separately at each cross-dispersion position $j$, as the median of the pixels 10 to 20 pixels to either side along the dispersion. With $E_{ij}=R_{ij}-B_j$, where $R_{ij}$ is the raw value, the concentration is
+\begin{equation}
+C=\frac{\max_{ij}E_{ij}}{\sum_{ij}\max(E_{ij},0)} ,
+\end{equation}
+with both the maximum and the sum taken over the box. The significance of the peak is $\max E_{ij}/\sigma$, where $\sigma$ is 1.4826 times the median absolute deviation of the side-region pixels from those medians. When $\max E_{ij}<20\,\sigma$ the shape of a $5\times5$ box is dominated by noise, and I leave the candidate unclassified by this test.
+
+\subsection{Control Sample and Injection Test} \label{sec:control}
+ThAr emission lines \citep{lovis2007} provide an empirical sample of unresolved light passed through the spectrograph. On each CCD of the ThAr image I selected 200 isolated, unsaturated local maxima at random, with peaks of 2000--40{,}000 analog-to-digital units (ADU), and computed $C$ for each. A candidate with $5\times5$ significance above the threshold is classified as a cosmic-ray hit if its $C$ exceeds the 99th percentile of the control sample for its CCD.
+
+The lamp lines are brighter than many of the candidates. To test whether $C$ changes at low flux, I rescaled $9\times9$ pixel lamp-line images to peaks of 600, 1500, and 9000~ADU and added them to the GJ~317 image at random empty positions within 300 pixels of the event along the dispersion, with 500 trials at each brightness.
+
+\section{Results} \label{sec:results}
+The measured distribution of $C$ for the lamp lines has a median of 0.08 on both CCDs and 99th percentiles of 0.10 (blue) and 0.09 (red). Single outlying values near 0.6 arise from cosmic-ray hits on the ThAr image itself. In the injection test the 99th percentile of $C$ is 0.09 at all three brightnesses. Figure~\ref{fig:control} compares the candidates with the control sample, and Figure~\ref{fig:raw} shows their raw pixels. The measurements are listed in Table~\ref{tab:signals}.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{figure_raw_hits.pdf}
+\caption{Raw CCD pixels, background-subtracted and scaled to the brightest pixel, on a common logarithmic color scale. Each panel is $13\times13$ pixels, with the dispersion direction horizontal. The first panel is a ThAr line of median concentration; the others are the nine FG25 candidates.\label{fig:raw}}
+\end{figure*}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figure_concentration.pdf}
+\caption{Concentration $C$ of the ThAr control lines (histogram), the nine FG25 candidates (black), and seven further GJ~317 lines (gray). Open symbols are below the significance threshold. Heights of the points are arbitrary.\label{fig:control}}
+\end{figure}
+
+\begin{deluxetable*}{llccccrrrl}
+\tablecaption{Raw-pixel measurements of the nine FG25 candidates\label{tab:signals}}
+\tablehead{\colhead{Star} & \colhead{UT date} & \colhead{$\lambda_{\rm bary}$ (\AA)} & \colhead{CCD} & \colhead{$X$} & \colhead{$Y$} & \colhead{Peak (ADU)} & \colhead{Peak$/\sigma$} & \colhead{$C$} & \colhead{Classification}}
+\startdata
+GJ 317 & 2018-04-10 & 4662.77 & blue & 1278 & 2809 & 8918 & 1719 & 0.61 & cosmic ray \\
+CD-31 2415 & 2018-02-11 & 3931.24 & blue & 246 & 1364 & 9308 & 2283 & 0.63 & cosmic ray \\
+HIP 87607 & 2012-10-22 & 4042.74 & blue & 427 & 3025 & 50 & 11 & 0.09 & ThAr bleed-through\tablenotemark{a} \\
+HIP 59341 & 2013-06-01 & 4042.84 & blue & 427 & 3024 & 82 & 10 & 0.07 & ThAr bleed-through\tablenotemark{a} \\
+GJ 4291 & 2005-07-20 & 3841.74 & blue & 141 & 2880 & 284 & 17 & 0.06 & unclassified \\
+HD 96673 & 2006-01-28 & 3931.31 & blue & 246 & 1401 & 1491 & 335 & 0.33 & cosmic ray \\
+HIP 87607 & 2012-10-22 & 3784.09 & blue & 62 & 3689 & 1708 & 384 & 0.42 & cosmic ray \\
+HIP 87607 & 2013-04-30 & 5454.02 & red & 200 & 2827 & 81 & 14 & 0.08 & unclassified \\
+HD 127423 & 2013-06-01 & 5732.93 & red & 536 & 1244 & 204 & 7 & 0.09 & unclassified \\
+\enddata
+\tablecomments{$X$ and $Y$ are the predicted position of the candidate in raw FITS pixels, counted from one ($Y$ is the dispersion direction). The first three entries are the FG25 final candidates.}
+\tablenotetext{a}{Classified from its recurrence with the lamp state (Section~\ref{sec:hip}), not from $C$.}
+\end{deluxetable*}
+
+\subsection{GJ 317, 4662.77 \AA} \label{sec:gj317}
+The exposure of 2018 April 10 contains a pixel 8918~ADU above background on the stellar trace at the predicted position, with $C=0.61$. That pixel, at $(X,Y)=(1276,2809)$, is not a permanent defect: it reads 9170~ADU in this image and 257--723~ADU in 16 other images. The candidate is a cosmic-ray hit.
+
+I also searched 158 public HARPS spectra of GJ~317 for a recurrence. Only the 2018 April 10 exposure has a peak within 0.04~\AA\ of 4662.77~\AA\ that is at least 5 times the continuum and 0.03--0.08~\AA\ wide.
+
+\subsection{CD-31 2415, 3931.24 \AA} \label{sec:cd31}
+The 2018 February 11 exposure of this red giant (archived under the target name NG0524-3056-22551) has a pixel 9308~ADU above background at $(X,Y)=(246,1362)$ holding $C=0.63$, likewise normal in the other images. It is a cosmic-ray hit. FG25 noted further emission at nearby wavelengths in this star; that emission was not examined here, and the classification applies only to the listed feature.
+
+\subsection{HIP 87607, 4042.74 \AA} \label{sec:hip}
+This candidate (identified by FG25's Figure~10) differs from the two above. It peaks at only 50~ADU, below the significance threshold, and is spread over several pixels. The same spot lies at the same CCD position ($X=427$, $Y=3024$--3025) in the 2013 June 1 exposure of HD~105750, which FG25 list as HIP~59341 and classify as terrestrial. The observatory-frame wavelengths are 4043.063 and 4043.070~\AA.
+
+To identify its source, I measured the same CCD position in other long exposures from the same nights and the following one, defining a detection as a mean excess in a $5\times5$ box greater than five times its noise. Table~\ref{tab:lamp} gives the results. The spot appears in all 8 with the ThAr lamp lit in the second fiber, at $14$--$36\,\sigma$, and in none of 4 with that fiber dark (Figure~\ref{fig:lamp}). As a further check, made after that result, I measured the position in the 14 other science exposures used in this paper. It is present in both of those whose second-fiber spectrum peaks above 1000~ADU (HIP~87607 on 2013 April 30, at $21\,\sigma$, and HD~127423, at $15\,\sigma$), and absent from all seven taken with that fiber dark or on the sky, which span 2006 to 2018. It is also absent from five lamp-lit exposures whose lamp spectrum peaks below 700~ADU. The candidate is ThAr calibration-lamp bleed-through. Its optical path to that position is not established here.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{figure_lamp_spot.pdf}
+\caption{Raw CCD pixels around the 4043~\AA\ candidate in two exposures of different stars taken seven months apart, on a logarithmic color scale, with the dispersion direction horizontal. The upper trace in each panel is the second fiber carrying the ThAr spectrum; the emission lies at the same CCD position in both.\label{fig:lamp}}
+\end{figure*}
+
+\begin{deluxetable}{llcr}
+\tablecaption{The 4043~\AA\ CCD position in other exposures\label{tab:lamp}}
+\tablehead{\colhead{Target} & \colhead{Exposure start (UT)} & \colhead{Fiber B} & \colhead{S/N}}
+\startdata
+Gl 87 & 2012-10-22T07:21:46 & lamp & 21.9 \\
+HD 8859 & 2012-10-22T07:45:57 & lamp & 14.1 \\
+HD 20781 & 2012-10-22T08:20:40 & lamp & 16.4 \\
+GJ 1068 & 2012-10-22T08:38:09 & lamp & 36.4 \\
+HD 24062 & 2012-10-23T03:57:45 & dark & $-3.0$ \\
+HD 26729 & 2012-10-23T04:24:17 & dark & 1.7 \\
+HD 14868 & 2012-10-23T04:42:19 & dark & $-2.3$ \\
+HIP 948 & 2012-10-23T05:01:12 & dark & 1.1 \\
+HD 72892 & 2013-06-01T00:10:29 & lamp & 17.3 \\
+HD 77338 & 2013-06-01T00:27:41 & lamp & 17.5 \\
+HD 86006 & 2013-06-01T00:45:07 & lamp & 14.5 \\
+HIP 51987 & 2013-06-01T01:02:56 & lamp & 21.4 \\
+\enddata
+\end{deluxetable}
+
+\subsection{The Other Six Candidates} \label{sec:others}
+The four candidates that FG25 found recurring in other stars (HIP~59341, GJ~4291, HIP~87607 at 5454.02~\AA, and HD~127423) have $C=0.06$--0.09, within the range of the lamp lines, but all are too faint for the test to classify. HIP~59341 is the recurrence of the 4043~\AA\ bleed-through. HD~96673 at 3931.31~\AA, which FG25 flagged as close to an airglow line \citep{hanuschik2003}, and HIP~87607 at 3784.09~\AA\ are both cosmic-ray hits, with $C=0.33$ and 0.42.
+
+\subsection{Other Emission Lines in GJ 317} \label{sec:spikes}
+Such lines are common in the reduced spectra. Outside listed sky and stellar lines, emission at least as strong as the 2018 April 10 candidate, with a width of 0.03--0.08~\AA, appears in 134 of the 158 spectra (371 lines in total, the candidate included). To examine their origin, I applied the test to seven further narrow emission lines in GJ~317 spectra, chosen for their strength or for the resemblance of their reduced line profiles to the event (Table~\ref{tab:spikes}). The six that are bright enough to classify are all cosmic-ray hits (0.21--0.56 in one pixel). Cosmic rays can thus readily produce reduced spectra with profiles like that of the event. These lines were selected by hand and do not measure an occurrence rate.
+
+\begin{deluxetable}{lcrrc}
+\tablecaption{Further narrow emission lines in GJ~317\label{tab:spikes}}
+\tablehead{\colhead{UT date} & \colhead{$\lambda_{\rm bary}$ (\AA)} & \colhead{Peak (ADU)} & \colhead{Peak$/\sigma$} & \colhead{$C$}}
+\startdata
+2013-05-11 & 3930.35 & 1230 & 415 & 0.30 \\
+2014-01-09 & 4227.72 & 1467 & 495 & 0.42 \\
+2024-03-09 & 4275.27 & 1086 & 209 & 0.33 \\
+2024-04-28 & 4156.86 & 9089 & 1886 & 0.56 \\
+2017-12-03 & 4662.02 & 652 & 110 & 0.21 \\
+2018-03-24 & 4661.61 & 1310 & 252 & 0.33 \\
+2014-01-04 & 4662.79 & 34 & 4 & 0.09 \\
+\enddata
+\tablecomments{The last entry is below the significance threshold.}
+\end{deluxetable}
+
+\section{Discussion} \label{sec:discussion}
+\subsection{Why the GJ 317 Cosmic Ray Passed} \label{sec:passed}
+Summing the raw columns around the GJ~317 candidate directly gives 26 times the excess that survives in the extracted spectral order. The product header records optimal extraction \citep{horne1986} with outlier rejection at $3.5\sigma$, which discards the most deviant pixels of a cosmic-ray hit and keeps their fainter surroundings. The remnant has a full width at half maximum of 0.05--0.06~\AA, comparable to that of night-sky lines and wide enough to satisfy FG25's requirement of four adjacent pixels above threshold. A line-width test applied to the reduced spectrum therefore does not reject it. FG25 proposed optimal extraction as a possible future discriminant, but the spectra they searched had already been through it.
+
+The result is not specific to the archived reduction. Re-reducing the raw CCD image with the public HARPS 3.6.0 recipes recovers the same emission line, with a peak-to-sideband ratio of 4.49 compared with 4.08 in the archived product, and enabling Laplacian cosmic-ray rejection \citep{vandokkum2001} does not remove it.
+
+Visual inspection of the raw CCD images was the other safeguard. The criteria FG25 describe target elongated tracks, charge outside the illuminated slit image, and signals that do not fill the width of the order. A compact cosmic ray on the stellar trace produces no track or spill, leaving only a judgment of width by eye. A numerical statistic such as $C$ removes that judgment.
+
+\subsection{Limitations} \label{sec:limitations}
+The test was devised after inspecting the GJ~317 pixels, so it is not a blind test for that candidate, although its threshold is set by lamp lines alone. It separates compact cosmic rays from light that has passed through the optics; it cannot exclude a cosmic ray that happens to be extended, nor does a low $C$ establish an astrophysical origin. Five of the nine candidates fall below the significance threshold and are not classified by it. The control lines come from a single lamp exposure. The dark-fiber exposures in Table~\ref{tab:lamp} all come from one night; the further dark and sky exposures that remove this coincidence were not chosen for that purpose. I examined the nine published candidates, not the candidates FG25 had already rejected, and these results say nothing about other surveys. The analysis has not been independently reproduced.
+
+\subsection{Recommendations} \label{sec:recommendations}
+For searches that begin from reduced spectra, I suggest three inexpensive checks on each surviving candidate: (1) compute the concentration of the raw pixels against lamp lines from the same CCD; (2) compare the reduced flux with a simple sum of the raw columns, since a large deficit indicates that pixels were rejected; and (3) measure the same CCD position in exposures of unrelated targets, grouped by the state of the calibration fiber. A genuine laser would have to pass all three.
+
+\subsection{A Wavelength Entry in FG25} \label{sec:wavelength}
+Table~5 of FG25 lists the GJ~317 candidate at 4662.49~\AA\ in the observatory frame. The exposure header (barycentric correction $-19.628$~km~s$^{-1}$) and reduced spectrum give 4663.08~\AA\ \citep{esoHarpsManual}. The table also lists a correction of $-17.533$~km~s$^{-1}$ for this exposure. Its four distinct observatory wavelengths follow from applying the correction in the wrong direction. FG25's Figure~7 plots the correct position, so their conclusion regarding airglow is unaffected.
+
+\section{Conclusions} \label{sec:conclusions}
+I have examined the raw CCD pixels behind the nine narrow emission lines that passed the initial tests of a HARPS optical SETI survey.
+\begin{enumerate}
+\item The GJ~317 4662.77~\AA\ and CD-31~2415 3931.24~\AA\ candidates are cosmic-ray hits, with 61\% and 63\% of the box flux in one pixel, far outside the distribution for light passed through the spectrograph.
+\item The HIP~87607 4042.74~\AA\ candidate is ThAr calibration-lamp bleed-through: it appears in every examined exposure with a bright lamp spectrum in the second fiber and in none without the lamp.
+\item Among the remaining candidates, HD~96673 and HIP~87607 3784.09~\AA\ are also cosmic-ray hits; the others are too faint for this test.
+\item Outlier rejection during optimal extraction can turn a cosmic ray into a line-like remnant that passes width cuts.
+\end{enumerate}
+None of the three final candidates provides evidence of emission from its target star.
+
+\begin{acknowledgments}
+Based on data obtained from the ESO Science Archive Facility, collected under ESO programs 60.A-9036, 072.C-0488, 088.C-0662, 089.C-0497, 090.C-0395, 090.C-0421, 091.C-0034, 091.C-0866, 183.C-0437, 191.C-0505, 198.C-0838, 0100.C-0474, 0101.C-0379, and 112.25NZ.
+\end{acknowledgments}
+
+\paragraph{Data availability.}
+All frames are public in the ESO Science Archive. The code, measurement tables, and archive identifiers are archived together with this paper.
+
+\paragraph{AI-use disclosure.}
+ChatGPT and Claude assisted with literature searches, analysis-code development, and manuscript drafting and editing. The author is responsible for verifying the methods, results, claims, and references.
+
+\software{Astropy \citep{astropy2022}, NumPy \citep{harris2020}, SciPy \citep{virtanen2020}, Matplotlib \citep{hunter2007}}
+\facility{ESO:3.6m (HARPS)}
+
+\begin{thebibliography}{}
+\bibitem[Astropy Collaboration et al.(2022)]{astropy2022} Astropy Collaboration et al. 2022, \apj, 935, 167, \url{https://doi.org/10.3847/1538-4357/ac7c74}
+\bibitem[Cocconi \& Morrison(1959)]{cocconi1959} Cocconi, G., \& Morrison, P. 1959, \nat, 184, 844, \url{https://doi.org/10.1038/184844a0}
+\bibitem[ESO(2018)]{esoHarpsManual} ESO. 2018, \textit{HARPS User Manual}, Issue 2.2, Doc. 3P6-MAN-ESO-90100-0005, \url{https://www.eso.org/sci/facilities/lasilla/instruments/harps/doc/manual/HARPS-UserManual2.2.pdf}
+\bibitem[Fields \& Goodman(2025)]{fields2025} Fields, B., \& Goodman, J. C. 2025, arXiv:2508.08628, \url{https://doi.org/10.48550/arXiv.2508.08628}
+\bibitem[Hanuschik(2003)]{hanuschik2003} Hanuschik, R. W. 2003, \aap, 407, 1157, \url{https://doi.org/10.1051/0004-6361:20030885}
+\bibitem[Harris et al.(2020)]{harris2020} Harris, C. R., Millman, K. J., van der Walt, S. J., et al. 2020, \nat, 585, 357, \url{https://doi.org/10.1038/s41586-020-2649-2}
+\bibitem[Horne(1986)]{horne1986} Horne, K. 1986, \pasp, 98, 609, \url{https://doi.org/10.1086/131801}
+\bibitem[Howard et al.(2004)]{howard2004} Howard, A. W., Horowitz, P., Wilkinson, D. T., et al. 2004, \apj, 613, 1270, \url{https://doi.org/10.1086/423300}
+\bibitem[Hunter(2007)]{hunter2007} Hunter, J. D. 2007, CSE, 9, 90, \url{https://doi.org/10.1109/MCSE.2007.55}
+\bibitem[Lovis \& Pepe(2007)]{lovis2007} Lovis, C., \& Pepe, F. 2007, \aap, 468, 1115, \url{https://doi.org/10.1051/0004-6361:20077249}
+\bibitem[Mayor et al.(2003)]{mayor2003} Mayor, M., Pepe, F., Queloz, D., et al. 2003, The Messenger, 114, 20
+\bibitem[Reines \& Marcy(2002)]{reines2002} Reines, A. E., \& Marcy, G. W. 2002, \pasp, 114, 416, \url{https://doi.org/10.1086/342496}
+\bibitem[Schwartz \& Townes(1961)]{schwartz1961} Schwartz, R. N., \& Townes, C. H. 1961, \nat, 190, 205, \url{https://doi.org/10.1038/190205a0}
+\bibitem[Sheikh et al.(2021)]{sheikh2021} Sheikh, S. Z., Smith, S., Price, D. C., et al. 2021, NatAs, 5, 1153, \url{https://doi.org/10.1038/s41550-021-01508-8}
+\bibitem[Smith et al.(2021)]{smith2021} Smith, S., Price, D. C., Sheikh, S. Z., et al. 2021, NatAs, 5, 1148, \url{https://doi.org/10.1038/s41550-021-01479-w}
+\bibitem[Tellis \& Marcy(2015)]{tellis2015} Tellis, N. K., \& Marcy, G. W. 2015, \pasp, 127, 540, \url{https://doi.org/10.1086/681966}
+\bibitem[Tellis \& Marcy(2017)]{tellis2017} Tellis, N. K., \& Marcy, G. W. 2017, \aj, 153, 251, \url{https://doi.org/10.3847/1538-3881/aa6d12}
+\bibitem[van Dokkum(2001)]{vandokkum2001} van Dokkum, P. G. 2001, \pasp, 113, 1420, \url{https://doi.org/10.1086/323894}
+\bibitem[Virtanen et al.(2020)]{virtanen2020} Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020, Nature Methods, 17, 261, \url{https://doi.org/10.1038/s41592-019-0686-2}
+\end{thebibliography}
+\end{document}
